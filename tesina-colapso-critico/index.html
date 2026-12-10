@@ -2,52 +2,79 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tesina · Colapso gravitacional crítico</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Campos escalares en espacios-tiempos curvos</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 <style>
 :root{--ink:#30243f;--muted:#74677f;--purple:#7954a5;--line:#dcd0ed;--paper:#fcfaff;--wash:#eee7f7}
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:"Segoe UI",Tahoma,sans-serif;background:var(--paper);overflow:hidden;color:var(--ink)}
-.presentation{width:100vw;height:100vh}.slide{display:none;width:100%;height:100%;position:relative;overflow:auto;padding:42px 64px 105px;background:linear-gradient(to bottom,#fcfaff 0%,#eee7f7 100%);align-items:center;justify-content:center}.slide.active{display:flex;animation:enter .42s ease-out}.slide:after{content:"";position:absolute;inset:20px 20px 84px;border:2px solid var(--line);border-radius:8px;pointer-events:none}.content{position:relative;z-index:1;width:100%;max-width:1260px;text-align:center}
-.kicker{font-size:.75rem;letter-spacing:.17em;color:var(--purple);margin-bottom:15px;font-weight:650}.title{font-size:clamp(2rem,4vw,3.3rem);line-height:1.17;font-weight:750}.subtitle{font-size:1.32rem;color:#655773;margin-top:16px;line-height:1.45}.divider{width:250px;height:3px;background:linear-gradient(to right,transparent,var(--purple),transparent);margin:25px auto}.meta{font-size:1.1rem;line-height:1.7;color:#62566f}
-.section{font-size:clamp(2.2rem,5vw,4rem);line-height:1.25}.section span{display:block;color:var(--purple);font-size:1rem;letter-spacing:.2em;margin-bottom:18px}.slide-title{font-size:clamp(1.75rem,3vw,2.3rem);margin-bottom:24px;line-height:1.25}.lead{max-width:900px;margin:0 auto;font-size:1.28rem;line-height:1.6}.muted{color:var(--muted)}
-.grid2,.grid3{display:grid;gap:28px;align-items:stretch}.grid2{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}.card{padding:25px 28px;border:1px solid #cdbde0;border-radius:9px;background:rgba(255,255,255,.43);text-align:left}.card h2{font-size:1.15rem;color:var(--purple);margin-bottom:13px}.card p{font-size:1.15rem;line-height:1.55}
-.math{display:inline-block;margin:18px auto;padding:13px 20px;border-radius:8px;background:rgba(151,117,192,.095);font-size:1.2rem;max-width:100%;overflow:auto}.smallmath{font-size:1.05rem;background:transparent;padding:0;margin:8px auto}.boxed{border:2px solid var(--purple);border-radius:8px;padding:18px 28px;background:rgba(151,117,192,.10);display:inline-block;font-size:1.35rem;max-width:100%}
-.compare{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px;max-width:1000px;margin:auto}.compare-card{padding:28px;border:1px solid #cdbde0;border-radius:9px;background:rgba(255,255,255,.48);min-height:235px;display:flex;flex-direction:column;justify-content:center}.compare-card h2{color:var(--purple);font-size:1.28rem;margin-bottom:14px}.compare-card p{font-size:1.15rem;line-height:1.5}.arrow{font-size:2.2rem;color:var(--purple)}
-.chain,.flow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}.chain{margin-top:28px}.node{background:#f8f3fc;border:1px solid #bea7d8;border-radius:8px;padding:14px 17px;font-size:1.08rem;min-width:130px}.chain-arrow{color:var(--purple);font-size:1.6rem}.fate{display:grid;grid-template-columns:1fr 1fr;gap:35px;max-width:970px;margin:auto}.fate .card{text-align:center;padding:31px}.fate h2{font-size:1.55rem}.fate .symbol{font-size:1.45rem;margin:10px 0}.critical{font-size:1.7rem;color:var(--purple);margin:22px}.line-note{font-size:.97rem;color:var(--muted);margin-top:20px}
+.slide{display:none;width:100vw;height:100vh;position:relative;overflow:hidden;padding:42px 64px 105px;background:linear-gradient(to bottom,#fcfaff 0%,#eee7f7 100%);align-items:center;justify-content:center}.slide.active{display:flex;animation:enter .42s ease-out}.slide:after{content:"";position:absolute;inset:20px 20px 84px;border:2px solid var(--line);border-radius:8px;pointer-events:none}.content{position:relative;z-index:1;width:100%;max-width:1280px;text-align:center}
+.kicker{font-size:.76rem;letter-spacing:.18em;color:var(--purple);font-weight:650;margin-bottom:15px}.title{font-size:clamp(2rem,4.3vw,3.6rem);line-height:1.16;font-weight:750}.subtitle{font-size:1.28rem;line-height:1.5;color:#655773;margin-top:17px}.divider{width:250px;height:3px;background:linear-gradient(to right,transparent,var(--purple),transparent);margin:27px auto}.meta{font-size:1.12rem;line-height:1.7;color:#62566f}
+.section{font-size:clamp(2.2rem,5vw,4rem);line-height:1.25}.section span{display:block;color:var(--purple);font-size:1rem;letter-spacing:.2em;margin-bottom:18px}.question{font-size:clamp(2rem,4.2vw,3.55rem);line-height:1.28;max-width:1050px;margin:auto}.theory-chip{display:inline-block;padding:9px 17px;border:1px solid #bea7d8;border-radius:20px;background:#f5effb;color:#634187;font-size:.86rem;letter-spacing:.08em}
 .footer{position:fixed;bottom:0;left:0;width:100%;height:72px;border-top:1px solid var(--line);background:rgba(252,250,255,.94);z-index:5;display:flex;justify-content:center;align-items:center;color:var(--muted);font-size:.76rem}.counter{position:fixed;left:30px;bottom:24px;z-index:7;color:var(--muted);font-size:.9rem}.nav{position:fixed;right:28px;bottom:14px;z-index:7;display:flex;gap:12px}.nav button{width:45px;height:45px;border:2px solid var(--line);background:var(--paper);border-radius:50%;font-size:1.25rem;color:var(--ink);cursor:pointer}.nav button:hover{border-color:var(--purple);color:var(--purple);background:#eee7f7}
-@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@media(max-width:760px){.slide{padding:35px 32px 92px}.grid2,.grid3,.fate{grid-template-columns:1fr}.compare{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.title{font-size:2rem}.lead{font-size:1.1rem}.footer{font-size:.65rem}.card{padding:18px}.math{font-size:.92rem}.counter{left:18px}}@media print{body{overflow:visible}.slide{display:flex!important;height:100vh;break-after:page}.nav,.counter,.footer{display:none}}
+.action-stage .content{height:100%;max-width:1400px}.stage-tag{position:absolute;z-index:3;top:51%;left:50%;transform:translate(-50%,-50%);padding:12px 22px;border:1px solid #bea7d8;border-radius:22px;background:#f7f1fc;color:#634187;font-size:1rem;letter-spacing:.09em;white-space:nowrap}.action-total{position:absolute;z-index:2;top:55%;left:50%;opacity:0;transform:translate(-50%,-50%);font-size:clamp(1.6rem,3vw,2.55rem);white-space:nowrap}.action-lines{position:absolute;top:43%;left:0;width:100%;display:grid;grid-template-columns:1fr 1.35fr;gap:26px;opacity:0}.action-card{padding:19px 22px;border:1px solid #cdbde0;border-radius:9px;background:rgba(255,255,255,.64);min-height:175px}.action-card h2{color:var(--purple);font-size:1rem;text-align:left;margin-bottom:12px}.formula{font-size:clamp(.95rem,1.65vw,1.35rem);overflow:auto}.definitions{position:absolute;bottom:8%;left:0;width:100%;opacity:0;display:flex;justify-content:center;gap:13px;flex-wrap:wrap;font-size:.94rem;color:#62566f}.def{padding:7px 11px;border-radius:6px;background:rgba(151,117,192,.08)}
+.active .stage-tag{animation:tagMove 1.35s .2s ease-in-out forwards}.active .action-total{animation:totalSequence 4s 1.05s ease-in-out forwards}.active .action-lines{animation:appear .7s 4.65s ease-out forwards}.active .definitions{animation:appear .7s 5.15s ease-out forwards}
+@keyframes tagMove{0%{top:51%;left:50%;transform:translate(-50%,-50%)}100%{top:8%;left:87%;transform:translate(-50%,-50%);font-size:.76rem;padding:8px 14px}}@keyframes totalSequence{0%,23%{opacity:0;top:55%;transform:translate(-50%,-50%)}34%,53%{opacity:1;top:55%;transform:translate(-50%,-50%)}100%{opacity:1;top:25%;transform:translate(-50%,-50%);font-size:clamp(1.35rem,2.45vw,2.05rem)}}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.slide{padding:35px 30px 92px}.title{font-size:2rem}.question{font-size:1.8rem}.action-lines{grid-template-columns:1fr;top:35%;gap:10px}.action-card{min-height:120px;padding:12px}.formula{font-size:.86rem}.definitions{bottom:6%;font-size:.72rem}.stage-tag{max-width:75vw}.active .stage-tag{animation:tagMoveMobile 1.35s .2s ease-in-out forwards}.action-total{font-size:1.3rem}.footer{font-size:.64rem}.counter{left:18px}}@keyframes tagMoveMobile{0%{top:51%;left:50%;transform:translate(-50%,-50%)}100%{top:8%;left:70%;transform:translate(-50%,-50%);font-size:.68rem;padding:7px 10px}}@media print{body{overflow:visible}.slide{display:flex!important;page-break-after:always}.nav,.counter,.footer{display:none}}
 </style>
 </head>
 <body>
-<main class="presentation">
-<section class="slide active"><div class="content"><p class="kicker">TESINA DE LICENCIATURA · FÍSICA</p><h1 class="title">Colapso gravitacional crítico<br>de un campo escalar</h1><div class="divider"></div><p class="subtitle">De campos en espacio-tiempo curvo<br>a simulaciones numéricas</p><div class="meta" style="margin-top:34px">Joaquín Saldaño M.<br>Profesor guía: Cristian Barrera<br>Universidad de Valparaíso</div></div></section>
-<section class="slide"><div class="content"><h1 class="section"><span>I</span>Marco teórico</h1><p class="subtitle">Campo · geometría · gravedad</p></div></section>
-<section class="slide"><div class="content"><p class="kicker">I · MARCO TEÓRICO</p><h1 class="slide-title">De una trayectoria a un campo</h1><div class="compare"><div class="compare-card"><h2>Partícula</h2><div class="math">$$x^\mu(\tau)$$</div><p>Una trayectoria<br>en el espacio-tiempo.</p></div><div class="arrow">→</div><div class="compare-card"><h2>Campo escalar</h2><div class="math">$$\phi(x^\mu)$$</div><p>Un valor en cada<br>punto del espacio-tiempo.</p></div></div><p class="lead" style="margin-top:34px">Un campo puede propagarse, concentrarse y gravitar.</p></div></section>
-<section class="slide"><div class="content"><p class="kicker">I · MARCO TEÓRICO</p><h1 class="slide-title">Campo escalar relativista</h1><div class="math">$$S_\phi=-\frac12\int d^4x\,\sqrt{-g}\left(g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi+m^2\phi^2\right)$$</div><div class="grid3" style="margin-top:26px"><div class="card"><h2>Campo</h2><p>$$\phi(x^\mu)$$</p></div><div class="card"><h2>Dinámica</h2><p>$$g^{\mu\nu}\partial_\mu\phi\partial_\nu\phi$$</p></div><div class="card"><h2>Escala</h2><p>$$m^2\phi^2$$</p></div></div><p class="line-note">La métrica ya aparece: el fondo geométrico importa.</p></div></section>
-<section class="slide"><div class="content"><p class="kicker">I · MARCO TEÓRICO</p><h1 class="slide-title">Cuando la geometría es dinámica</h1><div class="math">$$S=S_{\rm EH}+S_\phi$$</div><div class="smallmath">$$S_{\rm EH}=\frac{1}{16\pi G}\int d^4x\,\sqrt{-g}\,(R-2\Lambda)$$</div><div class="chain"><div class="node">$$\phi$$</div><div class="chain-arrow">→</div><div class="node">$$T_{\mu\nu}$$</div><div class="chain-arrow">→</div><div class="node">$$g_{\mu\nu}$$</div><div class="chain-arrow">→</div><div class="node">$$\phi$$</div></div><p class="lead" style="margin-top:30px">El campo curva el espacio-tiempo;<br>la geometría guía al campo.</p></div></section>
-<section class="slide"><div class="content"><p class="kicker">I · MARCO TEÓRICO</p><h1 class="slide-title">Ecuaciones acopladas</h1><div class="grid2"><div class="card" style="text-align:center"><h2>Gravedad</h2><div class="math">$$G_{\mu\nu}+\Lambda g_{\mu\nu}=8\pi G\,T_{\mu\nu}$$</div></div><div class="card" style="text-align:center"><h2>Campo escalar</h2><div class="math">$$\left(\Box_g-m^2\right)\phi=0$$</div></div></div><div class="boxed" style="margin-top:34px">Variar la acción ⟶ ecuación de Klein–Gordon curva</div></div></section>
-<section class="slide"><div class="content"><h1 class="section"><span>II</span>El problema</h1><p class="subtitle">Colapso gravitacional crítico</p></div></section>
-<section class="slide"><div class="content"><p class="kicker">II · EL PROBLEMA</p><h1 class="slide-title">Un pulso escalar inicial</h1><div class="math">$$\phi(0,r)=p\,f(r)$$</div><div class="flow" style="margin-top:35px"><div class="node">perfil $$f(r)$$</div><div class="chain-arrow">×</div><div class="node">amplitud $$p$$</div><div class="chain-arrow">→</div><div class="node">pulso inicial</div></div><p class="lead" style="margin-top:36px">La pregunta: ¿el pulso se dispersa<br>o colapsa bajo su propia gravedad?</p></div></section>
-<section class="slide"><div class="content"><p class="kicker">II · EL PROBLEMA</p><h1 class="slide-title">Dos destinos</h1><div class="fate"><div class="card"><h2>Dispersión</h2><div class="symbol">$$p<p_c$$</div><p>El pulso se expande.<br>No se forma un horizonte.</p></div><div class="card"><h2>Colapso</h2><div class="symbol">$$p>p_c$$</div><p>La energía se concentra.<br>Se forma un agujero negro.</p></div></div><p class="critical">$$p=p_c$$</p><p class="lead">El umbral separa dos regímenes físicos.</p></div></section>
-<section class="slide"><div class="content"><p class="kicker">II · EL PROBLEMA</p><h1 class="slide-title">Criticalidad de Choptuik</h1><div class="boxed">$$M_{\rm BH}\propto (p-p_c)^\gamma$$</div><div class="grid3" style="margin-top:30px"><div class="card"><h2>$$p_c$$</h2><p>Umbral de colapso.</p></div><div class="card"><h2>$$M_{\rm BH}$$</h2><p>Masa final del agujero negro.</p></div><div class="card"><h2>$$\gamma$$</h2><p>Exponente crítico.</p></div></div><p class="line-note">Cerca de $$p_c$$ emergen escalamiento y estructura universal.</p></div></section>
-<section class="slide"><div class="content"><p class="kicker">II · EXTENSIONES</p><h1 class="slide-title">¿Qué cambia si cambia la teoría?</h1><div class="grid3"><div class="card"><h2>$$\Lambda<0$$</h2><p>Espacio-tiempo AdS.<br>La frontera devuelve el pulso.</p></div><div class="card"><h2>$$m\neq0$$</h2><p>Campo masivo.<br>Aparece una escala física.</p></div><div class="card"><h2>$$V(\phi)$$</h2><p>Auto-interacción.<br>Nueva dinámica crítica.</p></div></div><p class="lead" style="margin-top:33px">¿Qué parte de la criticalidad es universal?</p></div></section>
-<section class="slide"><div class="content"><h1 class="section"><span>III</span>Solución numérica</h1><p class="subtitle">Reducir · evolucionar · medir</p></div></section>
-<section class="slide"><div class="content"><p class="kicker">III · MÉTODO NUMÉRICO</p><h1 class="slide-title">Simetría esférica</h1><div class="math">$$ds^2=-\alpha(t,r)^2dt^2+a(t,r)^2dr^2+r^2d\Omega^2$$</div><div class="grid2" style="margin-top:26px"><div class="card"><h2>Campo</h2><p>$$\phi(t,r),\qquad \Pi(t,r)$$</p></div><div class="card"><h2>Geometría</h2><p>$$a(t,r),\qquad \alpha(t,r)$$</p></div></div><p class="line-note">La simetría reduce el problema a una dimensión radial.</p></div></section>
-<section class="slide"><div class="content"><p class="kicker">III · MÉTODO NUMÉRICO</p><h1 class="slide-title">Bucle de evolución</h1><div class="flow"><div class="node">$$\phi,\Pi$$<br>estado inicial</div><div class="chain-arrow">→</div><div class="node">evolución<br>temporal</div><div class="chain-arrow">→</div><div class="node">$$a,\alpha$$<br>restricciones</div><div class="chain-arrow">→</div><div class="node">diagnóstico<br>físico</div></div><div class="boxed" style="margin-top:42px">Horizonte / dispersión / masa final</div></div></section>
-<section class="slide"><div class="content"><p class="kicker">III · MÉTODO NUMÉRICO</p><h1 class="slide-title">Pipeline</h1><div class="chain"><div class="node">pulso inicial</div><div class="chain-arrow">→</div><div class="node">evolución</div><div class="chain-arrow">→</div><div class="node">variar $$p$$</div><div class="chain-arrow">→</div><div class="node">buscar $$p_c$$</div><div class="chain-arrow">→</div><div class="node">medir $$\gamma$$</div></div><p class="lead" style="margin-top:45px">Primero reproducir el caso base.<br>Después estudiar las extensiones.</p></div></section>
-<section class="slide"><div class="content"><p class="kicker">CIERRE</p><h1 class="slide-title">Objetivo de la tesina</h1><div class="boxed">Conectar teoría de campos, gravedad y criticalidad mediante simulación numérica.</div><div class="divider"></div><p class="lead">Campo escalar<br><span class="muted">↓</span><br>geometría dinámica<br><span class="muted">↓</span><br>colapso crítico</p></div></section>
-</main>
-<div class="footer">Tesina · Colapso gravitacional crítico · Joaquín Saldaño M. · ← → para navegar</div><div class="counter"><span id="n">1</span> / <span id="total"></span></div><nav class="nav"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></nav>
+<section class="slide active">
+ <div class="content">
+  <p class="kicker">TESINA DE LICENCIATURA · FÍSICA</p>
+  <h1 class="title">Campos escalares en espacios-tiempos curvos:<br>colapso gravitacional, fenómenos críticos<br>y extensiones teóricas</h1>
+  <div class="divider"></div>
+  <p class="meta">Instituto de Física y Astronomía<br>Universidad de Valparaíso</p>
+  <p class="meta" style="margin-top:26px">Profesor guía: Cristian Barrera H.<br>Joaquín Saldaño Morales</p>
+  <p class="subtitle">17 de diciembre de 2026</p>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="content">
+  <p class="kicker">EL PROBLEMA A RESOLVER</p>
+  <div class="theory-chip" style="margin-bottom:34px">TEORÍA · EINSTEIN–SCALAR</div>
+  <h1 class="question">¿Qué configuración particular buscamos resolver?</h1>
+ </div>
+</section>
+
+<section class="slide action-stage">
+ <div class="content">
+  <div class="stage-tag">TEORÍA · EINSTEIN–SCALAR</div>
+  <div class="action-total">$$S=S_{\rm EH}+S_\phi$$</div>
+  <div class="action-lines">
+   <article class="action-card">
+    <h2>ACCIÓN DE EINSTEIN–HILBERT</h2>
+    <div class="formula">$$S_{\rm EH}=\frac{1}{16\pi G}\int d^4x\,\sqrt{-g}\,(R-2\Lambda)$$</div>
+   </article>
+   <article class="action-card">
+    <h2>ACCIÓN DEL CAMPO ESCALAR</h2>
+    <div class="formula">$$S_\phi=-\int d^4x\,\sqrt{-g}\left[\frac12\,g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi+V(\phi)\right]$$</div>
+   </article>
+  </div>
+  <div class="definitions">
+   <span class="def">$$g_{\mu\nu}$$ métrica</span>
+   <span class="def">$$g=\det(g_{\mu\nu})$$</span>
+   <span class="def">$$R$$ escalar de Ricci</span>
+   <span class="def">$$\Lambda$$ constante cosmológica</span>
+   <span class="def">$$\phi$$ campo escalar</span>
+   <span class="def">$$V(\phi)$$ potencial</span>
+  </div>
+ </div>
+</section>
+
+<div class="footer">Campos escalares en espacios-tiempos curvos · ← → para navegar</div>
+<div class="counter"><span id="n">1</span> / <span id="total">3</span></div>
+<nav class="nav"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></nav>
 <script>
-const slides=[...document.querySelectorAll(".slide")];let i=0;document.getElementById("total").textContent=slides.length;
-function render(){slides.forEach((s,k)=>s.classList.toggle("active",k===i));document.getElementById("n").textContent=i+1;window.scrollTo(0,0)}
+const slides=[...document.querySelectorAll(".slide")];let i=0;
+function render(){slides.forEach((s,k)=>s.classList.toggle("active",k===i));document.getElementById("n").textContent=i+1}
 function next(){if(i<slides.length-1){i++;render()}}function prev(){if(i>0){i--;render()}}
 document.getElementById("next").onclick=next;document.getElementById("prev").onclick=prev;
 document.addEventListener("keydown",e=>{if(["ArrowRight"," "].includes(e.key)){e.preventDefault();next()}else if(e.key==="ArrowLeft"){e.preventDefault();prev()}});
-window.addEventListener("load",()=>{renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})});
+window.addEventListener("load",()=>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false}));
 </script>
 </body>
 </html>
